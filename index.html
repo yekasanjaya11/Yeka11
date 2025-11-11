@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JoinHub — Connect & Donate</title>
+  <style>
+    :root {
+      --bg1: #0f1724;
+      --card: rgba(255,255,255,0.05);
+      --accent: linear-gradient(90deg,#06b6d4,#7c3aed);
+      --muted: #94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:linear-gradient(135deg,#0b1220,#071028);
+      color:#eaf2ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .container{
+      width:100%;
+      max-width:960px;
+      background:var(--card);
+      border-radius:16px;
+      padding:28px;
+      box-shadow:0 10px 40px rgba(2,6,23,0.7);
+    }
+    header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+    .logo{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:var(--accent);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#021;
+      box-shadow:0 6px 18px rgba(6,182,212,0.15);
+    }
+    h1{margin:0;font-size:22px;}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:14px;}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px;}
+    .card{
+      background:var(--glass);
+      border-radius:12px;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .title{font-weight:600;display:flex;align-items:center;gap:8px;}
+    .links{display:flex;gap:8px;flex-wrap:wrap;}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      background:var(--glass);
+      color:inherit;
+      transition:all .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px);}
+    .btn.primary{background:var(--accent);color:#021;}
+    .btn.discord{background:#5865F2;}
+    .btn.roblox{background:#E2231A;}
+    .btn.whatsapp{background:#25D366;color:#021;}
+    .btn.instagram{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);}
+    .btn.dana{background:#0066cc;color:#fff;}
+    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center;}
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:40;}
+    .modal.show{display:flex;}
+    .modal-card{
+      background:#071428;
+      border-radius:12px;
+      padding:20px;
+      width:100%;
+      max-width:420px;
+      text-align:center;
+    }
+    .qr{margin:12px auto;width:220px;height:220px;background:#fff;border-radius:8px;padding:10px;display:flex;align-items:center;justify-content:center;}
+    .close{margin-top:10px;padding:8px 14px;border-radius:8px;border:0;background:var(--glass);cursor:pointer;color:#eaf2ff;}
+    @media(max-width:600px){.logo{width:56px;height:56px;}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">JH</div>
+      <div>
+        <h1>Hello Guys — Connect & Donate</h1>
+        <p class="lead">Satu tempat untuk bergabung ke Discord, Roblox, WhatsApp, Instagram, dan dukung kreator melalui DANA 💙</p>
+      </div>
+    </header>
+
+    <div class="cards">
+      <!-- Discord -->
+      <div class="card">
+        <div class="title">🔊 Discord</div>
+        <div class="links">
+          <a href="https://discord.gg/UPvhaa9qG" target="_blank" class="btn discord">Join Discord</a>
+        </div>
+      </div>
+
+      <!-- Roblox -->
+      <div class="card">
+        <div class="title">🕹️ Mount Balap</div>
+        <div class="links">
+          <a href="https://www.roblox.com/share?code=20f4c4330a7c8c47b7a05eb841285090&type=ExperienceDetails&stamp=1762858195629" target="_blank" class="btn roblox">Join Roblox</a>
+        </div>
+      </div>
+
+      <!-- WhatsApp -->
+      <div class="card">
+        <div class="title">💬 WhatsApp</div>
+        <div class="links">
+          <a href="https://wa.me/62895329739670" target="_blank" class="btn whatsapp">Chat WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Instagram -->
+      <div class="card">
+        <div class="title">📸 Instagram</div>
+        <div class="links">
+          <a href="https://www.instagram.com/_yk_sanjaya11?igsh=MWpobGhzcWthbnQ5dQ%3D%3D&utm_source=qr" target="_blank" class="btn instagram">Follow Instagram</a>
+        </div>
+      </div>
+
+      <!-- DANA -->
+      <div class="card">
+        <div class="title">💙 Dukung via DANA</div>
+        <div class="links">
+          <button id="danaOpen" class="btn dana">Donasi Sekarang</button>
+          <button id="danaCopy" class="btn">📋 Salin Link</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2025 JoinHub — Desain oleh kamu sendiri. Semua transaksi diproses aman melalui DANA.
+    </footer>
+  </div>
+
+  <!-- Modal QR -->
+  <div id="modal" class="modal">
+    <div class="modal-card">
+      <h3>Scan QR untuk Donasi</h3>
+      <div class="qr">
+        <img id="qrImage" alt="QR Donasi" style="max-width:100%;max-height:100%;">
+      </div>
+      <div id="danaText" style="color:#94a3b8;font-size:14px;"></div>
+      <div style="margin-top:10px;">
+        <a id="openDANA" class="btn primary" href="#" target="_blank">Buka di DANA</a>
+        <button id="closeModal" class="close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /***** GANTI BAGIAN INI DENGAN LINK DANA KAMU *****/
+    const DANA_LINK = "https://link.dana.id/minta?full_url=https://qr.dana.id/v1/281012012020032629348674"; // Ganti di sini
+    const DANA_LABEL = "Donasi via DANA";
+
+    const danaOpen = document.getElementById('danaOpen');
+    const danaCopy = document.getElementById('danaCopy');
+    const modal = document.getElementById('modal');
+    const qrImage = document.getElementById('qrImage');
+    const danaText = document.getElementById('danaText');
+    const openDANA = document.getElementById('openDANA');
+    const closeModal = document.getElementById('closeModal');
+
+    function isDanaConfigured(){
+      return DANA_LINK && !DANA_LINK.includes("ISI_LINK_DANA_KAMU");
+    }
+
+    danaOpen.addEventListener('click', ()=>{
+      if(!isDanaConfigured()) return alert("Kamu belum mengisi link DANA di script.");
+      const qrUrl = 'https://chart.googleapis.com/chart?cht=qr&chs=240x240&chl=' + encodeURIComponent(DANA_LINK);
+      qrImage.src = qrUrl;
+      danaText.textContent = DANA_LABEL + ' — ' + DANA_LINK;
+      openDANA.href = DANA_LINK;
+      modal.classList.add('show');
+    });
+
+    danaCopy.addEventListener('click', ()=>{
+      if(!isDanaConfigured()) return alert("Kamu belum mengisi link DANA di script.");
+      navigator.clipboard.writeText(DANA_LINK).then(()=>{
+        danaCopy.textContent = "✅ Disalin";
+        setTimeout(()=>danaCopy.textContent="📋 Salin Link",1500);
+      });
+    });
+
+    closeModal.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('show'); });
+  </script>
+</body>
+</html>
